@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml/1" fx:controller="application.TriviaClientController">
+    <top>
+        <HBox alignment="CENTER" spacing="10">
+            <padding>
+                <Insets top="10" right="10" bottom="10" left="10" />
+            </padding>
+            <TextField fx:id="playerNameField" promptText="Enter your name" />
+            <Button text="Join Game" fx:id="joinGameButton" onAction="#joinGame"/>
+            <Button text="Finish Game" fx:id="finishGameButton" onAction="#finishGame"/>
+        </HBox>
+    </top>
+    <center>
+        <VBox spacing="10">
+            <padding>
+                <Insets top="10" right="10" bottom="10" left="10" />
+            </padding>
+            <TextArea fx:id="messagesArea" prefRowCount="10" wrapText="true" editable="false"/>
+            <TextField fx:id="inputField" promptText="Enter your answer"/>
+            <Button text="Send Answer" onAction="#sendMessage"/>
+        </VBox>
+    </center>
+    <right>
+        <VBox spacing="10">
+            <padding>
+                <Insets top="10" right="10" bottom="10" left="10" />
+            </padding>
+            <Label text="Leaderboard" />
+            <ListView fx:id="playersListView" />
+            <TextArea fx:id="leaderboardArea" prefRowCount="10" wrapText="true" editable="false"/>
+        </VBox>
+    </right>
+</BorderPane>
